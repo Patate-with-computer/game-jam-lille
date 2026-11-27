@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://deotlyst3v2p8"]
+
+[node name="Main" type="Node2D" unique_id=1588549515]
+
+[node name="ground" type="ColorRect" parent="." unique_id=1233574860]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.16078432, 0.5529412, 0, 1)

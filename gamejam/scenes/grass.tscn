@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c77r8kf3dm8tu"]
+
+[ext_resource type="Texture2D" uid="uid://cfun72kqagn58" path="res://grass.png" id="1_e1kak"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ub5hg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_e1kak")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1kak"]
+size = Vector2(16, 16)
+
+[node name="Grass" type="Node2D" unique_id=1768274224]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=17743977]
+texture_filter = 1
+position = Vector2(32, 8)
+sprite_frames = SubResource("SpriteFrames_ub5hg")
+frame_progress = 0.47736174
+
+[node name="Area2D" type="Area2D" parent="." unique_id=66103241]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1457581356]
+shape = SubResource("RectangleShape2D_e1kak")
