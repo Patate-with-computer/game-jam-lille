@@ -17,7 +17,27 @@ region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u68v2"]
 atlas = ExtResource("1_e1kak")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvbpf"]
+atlas = ExtResource("1_e1kak")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48p3m"]
+atlas = ExtResource("1_e1kak")
 region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjw0v"]
+atlas = ExtResource("1_e1kak")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h00y4"]
+atlas = ExtResource("1_e1kak")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj11k"]
+atlas = ExtResource("1_e1kak")
+region = Rect2(96, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ub5hg"]
 animations = [{
@@ -32,16 +52,41 @@ animations = [{
 "texture": SubResource("AtlasTexture_3kunl")
 }],
 "loop": 0,
-"name": &"cut",
+"name": &"cut_1",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u68v2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvbpf")
 }],
 "loop": 0,
-"name": &"idle",
-"speed": 1.0
+"name": &"cut_2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48p3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjw0v")
+}],
+"loop": 1,
+"name": &"idle_1",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h00y4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sj11k")
+}],
+"loop": 1,
+"name": &"idle_2",
+"speed": 2.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ub5hg"]
@@ -53,7 +98,7 @@ script = ExtResource("1_yarb5")
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=17743977]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_ub5hg")
-animation = &"idle"
+animation = &"cut_1"
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=324329736]
 collision_mask = 0

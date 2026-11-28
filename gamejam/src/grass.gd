@@ -4,9 +4,13 @@ extends Node2D
 @onready var hitbox: Area2D = $Hitbox
 
 var is_cut: bool = false
+var nbr_of_grass: int = 2
+
+var grass_variant: int = 1
 
 func _ready() -> void:
-	sprite.play("idle")
+	grass_variant = randi() % nbr_of_grass + 1
+	sprite.play("idle_" + str(grass_variant))
 
 	hitbox.input_event.connect(_on_hitbox_input_event)
 	sprite.animation_finished.connect(_on_animation_finished)
@@ -30,7 +34,7 @@ func cut_grass() -> void:
 		return
 
 	is_cut = true
-	sprite.play("cut")
+	sprite.play("cut_" + str(grass_variant))
 
 	var tween = create_tween()
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.8)
