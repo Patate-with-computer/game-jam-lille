@@ -8,7 +8,7 @@ extends Node2D
 
 @export_range(0.0, 1.0) var grass_density: float = 0.1
 
-@export var nbr_enemies: int = 200
+@export var nbr_enemies: int = 1
 @export var reload_enemies: float = 3.0
 
 @onready var grass_container: Node2D = $GrassContainer

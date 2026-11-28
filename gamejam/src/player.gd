@@ -12,7 +12,7 @@ const ATTACK_DURATION := 0.15
 const HIT_DURATION := 0.25
 const ATTACK_COOLDOWN := 0.5
 
-const MAX_LIVES := 3
+const MAX_LIVES := 8
 const CONTACT_MARGIN := 2.0
 const INVINCIBLE_TIME := 1.0
 const BLINK_INTERVAL := 0.08

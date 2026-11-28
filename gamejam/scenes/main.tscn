@@ -4,7 +4,7 @@
 
 [node name="Main" type="Node2D" unique_id=1588549515]
 script = ExtResource("1_o5qli")
-nbr_enemies = 200
+nbr_enemies = 20
 
 [node name="GrassContainer" type="Node2D" parent="." unique_id=2082645093]
 
