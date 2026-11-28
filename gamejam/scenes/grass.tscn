@@ -1,31 +1,62 @@
 [gd_scene format=3 uid="uid://c77r8kf3dm8tu"]
 
 [ext_resource type="Texture2D" uid="uid://cfun72kqagn58" path="res://grass.png" id="1_e1kak"]
+[ext_resource type="Script" uid="uid://dm71f7gkxmewg" path="res://src/grass.gd" id="1_yarb5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1kak"]
+atlas = ExtResource("1_e1kak")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yarb5"]
+atlas = ExtResource("1_e1kak")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kunl"]
+atlas = ExtResource("1_e1kak")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u68v2"]
+atlas = ExtResource("1_e1kak")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ub5hg"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_e1kak")
+"texture": SubResource("AtlasTexture_e1kak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yarb5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kunl")
 }],
-"loop": 1,
-"name": &"default",
+"loop": 0,
+"name": &"cut",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u68v2")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 1.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1kak"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ub5hg"]
 size = Vector2(16, 16)
 
 [node name="Grass" type="Node2D" unique_id=1768274224]
+script = ExtResource("1_yarb5")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=17743977]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=17743977]
 texture_filter = 1
-position = Vector2(32, 8)
 sprite_frames = SubResource("SpriteFrames_ub5hg")
-frame_progress = 0.47736174
+animation = &"idle"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=66103241]
-visible = false
+[node name="Hitbox" type="Area2D" parent="." unique_id=324329736]
+collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1457581356]
-shape = SubResource("RectangleShape2D_e1kak")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=33433224]
+shape = SubResource("RectangleShape2D_ub5hg")
