@@ -18,6 +18,8 @@ var map: Node2D
 var grid: TileMapLayer
 var player: CharacterBody2D
 
+var lives_label: Label
+
 var walls: Dictionary = {}
 var walkable: Dictionary = {}
 var occupied: Dictionary = {}
@@ -31,6 +33,7 @@ func _ready() -> void:
 	generate_grass()
 	build_grid()
 	spawn_player()
+	create_hud()
 	spawn_enemies()
 
 
@@ -39,6 +42,62 @@ func load_map() -> void:
 	add_child(map)
 	move_child(map, 0)
 
+const HEART_SIZE := 28.0
+const HEART_SPACING := 6.0
+const HEART_MARGIN := 16.0
+const HEART_FULL := Color(0.9, 0.1, 0.15)
+const HEART_EMPTY := Color(0.2, 0.2, 0.2, 0.6)
+
+var hearts: Array[Polygon2D] = []
+
+
+func make_heart_points(size: float) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for i in 40:
+		var t := TAU * i / 40.0
+		var x := 16.0 * pow(sin(t), 3)
+		var y := -(13.0 * cos(t) - 5.0 * cos(2.0 * t) - 2.0 * cos(3.0 * t) - cos(4.0 * t))
+		pts.append(Vector2(x, y) * size / 32.0)
+	return pts
+
+
+func create_hud() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+
+	var root := Control.new()
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(root)
+	root.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+
+	var max_lives: int = player.lives
+	var points := make_heart_points(HEART_SIZE)
+
+	for i in max_lives:
+		var heart := Polygon2D.new()
+		heart.polygon = points
+		heart.color = HEART_FULL
+		heart.position = Vector2(
+			-HEART_MARGIN - HEART_SIZE / 2.0 - (max_lives - 1 - i) * (HEART_SIZE + HEART_SPACING),
+			HEART_MARGIN + HEART_SIZE / 2.0
+		)
+		root.add_child(heart)
+
+		var outline := Line2D.new()
+		outline.points = points
+		outline.closed = true
+		outline.width = 2.0
+		outline.default_color = Color(0.1, 0.0, 0.0)
+		heart.add_child(outline)
+
+		hearts.append(heart)
+
+	player.lives_changed.connect(_on_lives_changed)
+
+
+func _on_lives_changed(new_lives: int) -> void:
+	for i in hearts.size():
+		hearts[i].color = HEART_FULL if i < new_lives else HEART_EMPTY
 
 func generate_grass() -> void:
 	var layers := map.find_children("*", "TileMapLayer", true, false)

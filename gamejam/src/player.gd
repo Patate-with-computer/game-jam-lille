@@ -10,8 +10,28 @@ const ATTACK_RAISE := 6.0
 const ATTACK_RAISE_DOWN := 20.0
 const LOCKED_ACTIONS := ["hit", "hurt"]
 
-@onready var animation: AnimatedSprite2D = $AnimatedSprite2D
+const MAX_LIVES := 3
+const CONTACT_MARGIN := 2.0
+const INVINCIBLE_TIME := 1.0
+const BLINK_INTERVAL := 0.08
+const KNOCKBACK_FORCE := 160.0
+const KNOCKBACK_DECAY := 600.0
+const HURT_DURATION := 0.3
 
+const HIT_DURATION := 0.25
+const ATTACK_COOLDOWN := 0.5
+
+var action_id := 0
+var last_attack_time := -10.0
+
+signal lives_changed(lives: int)
+
+@onready var animation: AnimatedSprite2D = $AnimatedSprite2D
+@onready var body_shape: CollisionShape2D = $CollisionShape2D
+
+var lives: int = MAX_LIVES
+var invincible := false
+var knockback := Vector2.ZERO
 var current_action := ""
 var base_facing_direction := "front"
 var mirror_on_axis := false
@@ -24,7 +44,6 @@ var main: Node
 func _ready() -> void:
 	collision_layer = 1 << 0
 	collision_mask = 1 << 1
-	animation.animation_finished.connect(_when_animation_end)
 
 	attack_area = Area2D.new()
 	attack_area.collision_mask = (1 << 1) | (1 << 2)
@@ -39,10 +58,6 @@ func _ready() -> void:
 	attack_area.body_entered.connect(_on_attack_hit)
 	attack_area.area_entered.connect(_on_attack_area_entered)
 
-func _on_attack_area_entered(area: Area2D) -> void:
-	var target := area.get_parent()
-	if target.has_method("cut_grass"):
-		target.cut_grass()
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
@@ -50,12 +65,18 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("attack"):
 		do_hit()
 
+	if not invincible:
+		_check_contact()
+
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 
 	if current_action in LOCKED_ACTIONS:
 		velocity = Vector2.ZERO
 	else:
 		velocity = direction * SPEED
+
+	velocity += knockback
+	knockback = knockback.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
 
 	var motion := velocity * delta
 	if main.is_wall_at(global_position + FEET + Vector2(motion.x, 0)):
@@ -67,13 +88,40 @@ func _physics_process(delta: float) -> void:
 
 	if direction != Vector2.ZERO and current_action == "":
 		_update_facing_direction(direction)
-	if current_action != "":
-		_play_animation(current_action)
+
+	if current_action == "hit":
+		_play_animation("hit")
 		return
+
+	if current_action == "hurt":
+		return
+
 	if direction == Vector2.ZERO:
 		_play_animation("idle")
 	else:
 		_play_animation("walk")
+
+
+func _check_contact() -> void:
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = body_shape.shape
+	query.transform = body_shape.global_transform
+	query.collision_mask = 1 << 1
+	query.margin = CONTACT_MARGIN
+	query.exclude = [get_rid()]
+
+	var hits := get_world_2d().direct_space_state.intersect_shape(query, 8)
+	for hit in hits:
+		var body := hit["collider"] as Node2D
+		if body != null and body.has_method("take_hit"):
+			take_damage(body.global_position)
+			return
+
+
+func _on_attack_area_entered(area: Area2D) -> void:
+	var target := area.get_parent()
+	if target.has_method("cut_grass"):
+		target.cut_grass()
 
 
 func _update_facing_direction(vector: Vector2) -> void:
@@ -106,26 +154,11 @@ func _update_facing_direction(vector: Vector2) -> void:
 		mirror_on_axis = false
 
 
-func _when_animation_end() -> void:
-	if current_action in ["hit", "hurt", "interact"]:
-		current_action = ""
-
-
 func _play_animation(animation_name: String) -> void:
 	var target_anim := animation_name + "_" + base_facing_direction
 	animation.flip_h = mirror_on_axis
 	if animation.animation != target_anim:
 		animation.play(target_anim)
-
-
-func do_hit() -> void:
-	if is_dead or current_action != "":
-		return
-	current_action = "hit"
-	_play_animation("hit")
-	_spawn_hit_particles()
-	_activate_attack_area()
-
 
 func _activate_attack_area() -> void:
 	attack_area.position = get_attack_position()
@@ -160,11 +193,85 @@ func _spawn_hit_particles() -> void:
 	p.finished.connect(p.queue_free)
 
 
+func get_attack_position() -> Vector2:
+	var pos := facing_vector * ATTACK_REACH
+	pos.y -= ATTACK_RAISE * abs(facing_vector.x)
+	pos.y -= ATTACK_RAISE_DOWN * max(facing_vector.y, 0.0)
+	return pos
+
+
+func take_damage(from_pos: Vector2) -> void:
+	if is_dead or invincible:
+		return
+
+	lives -= 1
+	lives_changed.emit(lives)
+
+	if lives <= 0:
+		do_die()
+		return
+
+	knockback = (global_position - from_pos).normalized() * KNOCKBACK_FORCE
+	do_is_hit()
+	_start_invincibility()
+
+
+func _play_hurt() -> void:
+	var frames := animation.sprite_frames
+	var wanted := "hurt_" + base_facing_direction
+	animation.flip_h = mirror_on_axis
+
+	if frames.has_animation(wanted):
+		animation.play(wanted)
+		return
+
+	for anim_name in frames.get_animation_names():
+		if anim_name.begins_with("hurt"):
+			animation.play(anim_name)
+			return
+
+func _start_invincibility() -> void:
+	invincible = true
+	var elapsed := 0.0
+	while elapsed < INVINCIBLE_TIME:
+		animation.modulate.a = 0.25 if animation.modulate.a > 0.5 else 1.0
+		await get_tree().create_timer(BLINK_INTERVAL).timeout
+		elapsed += BLINK_INTERVAL
+	animation.modulate.a = 1.0
+	invincible = false
+
+func do_hit() -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if is_dead or current_action != "" or now - last_attack_time < ATTACK_COOLDOWN:
+		return
+
+	last_attack_time = now
+	current_action = "hit"
+	action_id += 1
+	var id := action_id
+
+	_play_animation("hit")
+	_spawn_hit_particles()
+	_activate_attack_area()
+
+	await get_tree().create_timer(HIT_DURATION).timeout
+	if action_id == id and current_action == "hit":
+		current_action = ""
+
+
 func do_is_hit() -> void:
 	if is_dead:
 		return
+
 	current_action = "hurt"
-	_play_animation("hurt")
+	action_id += 1
+	var id := action_id
+
+	_play_hurt()
+
+	await get_tree().create_timer(HURT_DURATION).timeout
+	if action_id == id and current_action == "hurt" and not is_dead:
+		current_action = ""
 
 
 func do_die() -> void:
@@ -173,10 +280,4 @@ func do_die() -> void:
 	is_dead = true
 	current_action = ""
 	velocity = Vector2.ZERO
-	_play_animation("hurt")
-
-func get_attack_position() -> Vector2:
-	var pos := facing_vector * ATTACK_REACH
-	pos.y -= ATTACK_RAISE * abs(facing_vector.x)
-	pos.y -= ATTACK_RAISE_DOWN * max(facing_vector.y, 0.0)
-	return pos
+	_play_hurt()
