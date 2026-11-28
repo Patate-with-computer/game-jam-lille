@@ -2,37 +2,44 @@ extends Node2D
 
 @export var grass_scene: PackedScene = preload("res://scenes/grass.tscn")
 @export var map_scene: PackedScene = preload("res://scenes/map_1.tscn")
+@export var enemy_scene: PackedScene = preload("res://scenes/enemy.tscn")
+
 @export_range(0.0, 1.0) var grass_density: float = 0.1
-@export var map_scale: float = 3.0
+
+@export var nbr_enemies: int = 200
+@export var reload_enemies: float = 3.0
 
 @onready var grass_container: Node2D = $GrassContainer
+@onready var enemy_container: Node2D = $Enemies
 
 var map: Node2D
+var grid: TileMapLayer
+var walkable: Dictionary = {}
+var free_cells: Array = []
+var replenish_running: bool = false
+
 
 func _ready() -> void:
 	randomize()
 	load_map()
 	generate_grass()
+	build_grid()
+	spawn_enemies()
+
 
 func load_map() -> void:
 	map = map_scene.instantiate()
-	map.scale = Vector2(map_scale, map_scale)
 	add_child(map)
 	move_child(map, 0)
 
 func generate_grass() -> void:
 	var layers := map.find_children("*", "TileMapLayer", true, false)
 
-	var grass_tiles := 0
-	var spawned := 0
-
 	for layer: TileMapLayer in layers:
 		for cell in layer.get_used_cells():
 			var data := layer.get_cell_tile_data(cell)
 			if data == null or not data.get_meta("grass", false):
 				continue
-
-			grass_tiles += 1
 			if randf() > grass_density:
 				continue
 
@@ -40,4 +47,70 @@ func generate_grass() -> void:
 			grass_container.add_child(grass)
 			grass.global_position = layer.to_global(layer.map_to_local(cell))
 			grass.scale = layer.global_scale
-			spawned += 1
+
+func cell_to_world(cell: Vector2i) -> Vector2:
+	return grid.to_global(grid.map_to_local(cell))
+
+
+func is_walkable(cell: Vector2i) -> bool:
+	return walkable.has(cell)
+
+
+func build_grid() -> void:
+	var layers := map.find_children("*", "TileMapLayer", true, false)
+	grid = layers[0]
+
+	var zone := map.find_child("EnemySpawnZone", true, false) as Area2D
+	var poly_node := zone.get_node("CollisionPolygon2D") as CollisionPolygon2D
+	var polygon := poly_node.polygon
+
+	var walls := {}
+	for layer: TileMapLayer in layers:
+		for cell in layer.get_used_cells():
+			var data := layer.get_cell_tile_data(cell)
+			if data != null and data.get_meta("wall", false):
+				walls[cell] = true
+
+	var rect := grid.get_used_rect()
+	for x in range(rect.position.x, rect.end.x):
+		for y in range(rect.position.y, rect.end.y):
+			var cell := Vector2i(x, y)
+			if walls.has(cell):
+				continue
+			var local := poly_node.to_local(cell_to_world(cell))
+			if Geometry2D.is_point_in_polygon(local, polygon):
+				walkable[cell] = true
+
+	free_cells = walkable.keys()
+	if free_cells.is_empty():
+		push_error("Aucune cellule valide pour les ennemis !")
+
+
+func spawn_enemies() -> void:
+	for i in nbr_enemies:
+		spawn_enemy()
+
+
+func spawn_enemy() -> void:
+	if free_cells.is_empty():
+		return
+
+	var enemy := enemy_scene.instantiate()
+	enemy.tree_exited.connect(_on_enemy_removed)
+	enemy_container.add_child(enemy)
+	enemy.setup(self, free_cells.pick_random())
+
+
+func _on_enemy_removed() -> void:
+	if not replenish_running and enemy_container.get_child_count() < nbr_enemies:
+		replenish_enemies()
+
+
+func replenish_enemies() -> void:
+	replenish_running = true
+
+	while enemy_container.get_child_count() < nbr_enemies:
+		await get_tree().create_timer(reload_enemies).timeout
+		spawn_enemy()
+
+	replenish_running = false
