@@ -17,9 +17,9 @@ func _ready() -> void:
 
 
 func _on_hitbox_input_event(
-	viewport: Node,
+	_viewport: Node,
 	event: InputEvent,
-	shape_idx: int
+	_shape_idx: int
 ) -> void:
 
 	if event is InputEventMouseButton:
