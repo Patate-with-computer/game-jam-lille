@@ -19,6 +19,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if is_dead: return
+	if Input.is_action_just_pressed("attack"): do_hit()
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 
 	if current_action == "is_hit":
