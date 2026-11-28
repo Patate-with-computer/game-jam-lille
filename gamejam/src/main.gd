@@ -6,9 +6,6 @@ extends Node2D
 @export var player_scene: PackedScene = preload("res://scenes/player.tscn")
 @export var camera_zoom: float = 3.0
 
-var player: CharacterBody2D
-var walls: Dictionary = {}   # Vector2i -> true
-
 @export_range(0.0, 1.0) var grass_density: float = 0.1
 
 @export var nbr_enemies: int = 200
@@ -19,7 +16,11 @@ var walls: Dictionary = {}   # Vector2i -> true
 
 var map: Node2D
 var grid: TileMapLayer
+var player: CharacterBody2D
+
+var walls: Dictionary = {}
 var walkable: Dictionary = {}
+var occupied: Dictionary = {}
 var free_cells: Array = []
 var replenish_running: bool = false
 
@@ -38,6 +39,7 @@ func load_map() -> void:
 	add_child(map)
 	move_child(map, 0)
 
+
 func generate_grass() -> void:
 	var layers := map.find_children("*", "TileMapLayer", true, false)
 
@@ -54,6 +56,7 @@ func generate_grass() -> void:
 			grass.global_position = layer.to_global(layer.map_to_local(cell))
 			grass.scale = layer.global_scale
 
+
 func cell_to_world(cell: Vector2i) -> Vector2:
 	return grid.to_global(grid.map_to_local(cell))
 
@@ -61,25 +64,21 @@ func cell_to_world(cell: Vector2i) -> Vector2:
 func is_walkable(cell: Vector2i) -> bool:
 	return walkable.has(cell)
 
+
 func is_wall_at(world_pos: Vector2) -> bool:
 	return walls.has(grid.local_to_map(grid.to_local(world_pos)))
 
 
-func spawn_player() -> void:
-	player = player_scene.instantiate()
-	add_child(player)
-	player.main = self
+func is_occupied(cell: Vector2i) -> bool:
+	return occupied.has(cell)
 
-	var spawn := map.find_child("PlayerSpawn", true, false) as Marker2D
-	if spawn != null:
-		player.global_position = spawn.global_position
-	else:
-		push_warning("PlayerSpawn introuvable, spawn aléatoire.")
-		player.global_position = cell_to_world(free_cells.pick_random())
 
-	var cam := Camera2D.new()
-	cam.zoom = Vector2(camera_zoom, camera_zoom)
-	player.add_child(cam)
+func reserve(cell: Vector2i) -> void:
+	occupied[cell] = true
+
+
+func release(cell: Vector2i) -> void:
+	occupied.erase(cell)
 
 
 func build_grid() -> void:
@@ -111,22 +110,54 @@ func build_grid() -> void:
 		push_error("Aucune cellule valide pour les ennemis !")
 
 
+func spawn_player() -> void:
+	player = player_scene.instantiate()
+	add_child(player)
+	player.main = self
+
+	var spawn := map.find_child("PlayerSpawn", true, false) as Marker2D
+	if spawn != null:
+		player.global_position = spawn.global_position
+	else:
+		push_warning("PlayerSpawn introuvable, spawn aléatoire.")
+		player.global_position = cell_to_world(free_cells.pick_random())
+
+	var cam := Camera2D.new()
+	cam.zoom = Vector2(camera_zoom, camera_zoom)
+	player.add_child(cam)
+
+
 func spawn_enemies() -> void:
 	for i in nbr_enemies:
 		spawn_enemy()
+
+func get_free_cell() -> Variant:
+	for i in 30:
+		var c: Vector2i = free_cells.pick_random()
+		if not occupied.has(c):
+			return c
+	return null
 
 
 func spawn_enemy() -> void:
 	if free_cells.is_empty():
 		return
 
+	var start_cell = get_free_cell()
+	if start_cell == null:
+		return
+
+	reserve(start_cell)
+
 	var enemy := enemy_scene.instantiate()
 	enemy.tree_exited.connect(_on_enemy_removed)
 	enemy_container.add_child(enemy)
-	enemy.setup(self, free_cells.pick_random())
+	enemy.setup(self, start_cell)
 
 
 func _on_enemy_removed() -> void:
+	if not is_inside_tree():
+		return
 	if not replenish_running and enemy_container.get_child_count() < nbr_enemies:
 		replenish_enemies()
 
