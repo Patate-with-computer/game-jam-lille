@@ -3,12 +3,14 @@ extends CharacterBody2D
 @export var SPEED: float = 100.0
 
 const FEET := Vector2(0, 0)
-const ATTACK_REACH := 14.0
-const ATTACK_RADIUS := 10.0
-const ATTACK_DURATION := 0.15
-const ATTACK_RAISE := 6.0
-const ATTACK_RAISE_DOWN := 20.0
 const LOCKED_ACTIONS := ["hit", "hurt"]
+
+const DISTANCE_ATTACK := 28.0
+const ATTACK_WIDTH := 16.0
+const ATTACK_ORIGIN := Vector2(0, -10)
+const ATTACK_DURATION := 0.15
+const HIT_DURATION := 0.25
+const ATTACK_COOLDOWN := 0.5
 
 const MAX_LIVES := 3
 const CONTACT_MARGIN := 2.0
@@ -17,12 +19,6 @@ const BLINK_INTERVAL := 0.08
 const KNOCKBACK_FORCE := 160.0
 const KNOCKBACK_DECAY := 600.0
 const HURT_DURATION := 0.3
-
-const HIT_DURATION := 0.25
-const ATTACK_COOLDOWN := 0.5
-
-var action_id := 0
-var last_attack_time := -10.0
 
 signal lives_changed(lives: int)
 
@@ -37,6 +33,8 @@ var base_facing_direction := "front"
 var mirror_on_axis := false
 var is_dead := false
 var facing_vector := Vector2.DOWN
+var action_id := 0
+var last_attack_time := -10.0
 var attack_area: Area2D
 var main: Node
 
@@ -46,13 +44,14 @@ func _ready() -> void:
 	collision_mask = 1 << 1
 
 	attack_area = Area2D.new()
+	attack_area.collision_layer = 0
 	attack_area.collision_mask = (1 << 1) | (1 << 2)
 	attack_area.monitoring = false
 	attack_area.monitorable = false
 	var shape := CollisionShape2D.new()
-	var circle := CircleShape2D.new()
-	circle.radius = ATTACK_RADIUS
-	shape.shape = circle
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(DISTANCE_ATTACK, ATTACK_WIDTH)
+	shape.shape = rect
 	attack_area.add_child(shape)
 	add_child(attack_area)
 	attack_area.body_entered.connect(_on_attack_hit)
@@ -118,12 +117,6 @@ func _check_contact() -> void:
 			return
 
 
-func _on_attack_area_entered(area: Area2D) -> void:
-	var target := area.get_parent()
-	if target.has_method("cut_grass"):
-		target.cut_grass()
-
-
 func _update_facing_direction(vector: Vector2) -> void:
 	facing_vector = vector.normalized()
 	var angle := rad_to_deg(vector.angle())
@@ -160,8 +153,10 @@ func _play_animation(animation_name: String) -> void:
 	if animation.animation != target_anim:
 		animation.play(target_anim)
 
+
 func _activate_attack_area() -> void:
-	attack_area.position = get_attack_position()
+	attack_area.position = ATTACK_ORIGIN + facing_vector * (DISTANCE_ATTACK / 2.0)
+	attack_area.rotation = facing_vector.angle()
 	attack_area.monitoring = true
 	await get_tree().create_timer(ATTACK_DURATION).timeout
 	attack_area.monitoring = false
@@ -172,32 +167,34 @@ func _on_attack_hit(body: Node2D) -> void:
 		body.take_hit(facing_vector)
 
 
+func _on_attack_area_entered(area: Area2D) -> void:
+	var target := area.get_parent()
+	if target.has_method("cut_grass"):
+		target.cut_grass()
+
+
 func _spawn_hit_particles() -> void:
 	var p := CPUParticles2D.new()
 	p.one_shot = true
-	p.amount = 8
+	p.amount = 24
 	p.lifetime = 0.3
 	p.explosiveness = 1.0
-	p.direction = facing_vector
-	p.spread = 35.0
-	p.initial_velocity_min = 40.0
-	p.initial_velocity_max = 80.0
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(DISTANCE_ATTACK / 2.0, ATTACK_WIDTH / 2.0)
+	p.direction = Vector2.RIGHT
+	p.spread = 25.0
+	p.initial_velocity_min = 20.0
+	p.initial_velocity_max = 50.0
 	p.gravity = Vector2.ZERO
 	p.scale_amount_min = 1.5
 	p.scale_amount_max = 2.5
 	p.color = Color(1, 1, 1, 0.9)
 
 	get_parent().add_child(p)
-	p.global_position = global_position + get_attack_position()
+	p.global_position = global_position + ATTACK_ORIGIN + facing_vector * (DISTANCE_ATTACK / 2.0)
+	p.rotation = facing_vector.angle()
 	p.emitting = true
 	p.finished.connect(p.queue_free)
-
-
-func get_attack_position() -> Vector2:
-	var pos := facing_vector * ATTACK_REACH
-	pos.y -= ATTACK_RAISE * abs(facing_vector.x)
-	pos.y -= ATTACK_RAISE_DOWN * max(facing_vector.y, 0.0)
-	return pos
 
 
 func take_damage(from_pos: Vector2) -> void:
