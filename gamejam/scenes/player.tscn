@@ -593,7 +593,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"hit_back",
-"speed": 8.0
+"speed": 25.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -619,7 +619,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"hit_front",
-"speed": 8.0
+"speed": 25.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -645,7 +645,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"hit_right",
-"speed": 8.0
+"speed": 25.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -671,7 +671,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"hit_right_down",
-"speed": 8.0
+"speed": 25.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -697,7 +697,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"hit_right_up",
-"speed": 8.0
+"speed": 25.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1115,8 +1115,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_pyhec"]
-radius = 7.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwrxv"]
+size = Vector2(6, 9)
 
 [node name="Player" type="CharacterBody2D" unique_id=848527266]
 script = ExtResource("1_tuyoq")
@@ -1124,9 +1124,9 @@ script = ExtResource("1_tuyoq")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1004186]
 position = Vector2(0, -23)
 sprite_frames = SubResource("SpriteFrames_pyhec")
-animation = &"is_hit_right_up"
+animation = &"hit_back"
 autoplay = "idle_front"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1758930819]
-position = Vector2(0, -6)
-shape = SubResource("CircleShape2D_pyhec")
+position = Vector2(0, -4.5)
+shape = SubResource("RectangleShape2D_uwrxv")

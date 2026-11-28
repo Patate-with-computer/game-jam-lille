@@ -5,34 +5,21 @@ extends Node2D
 
 var is_cut: bool = false
 var nbr_of_grass: int = 3
-
 var grass_variant: int = 1
 
+
 func _ready() -> void:
+	hitbox.collision_layer = 1 << 2
+	hitbox.collision_mask = 0
+
 	grass_variant = randi() % nbr_of_grass + 1
 	sprite.play("idle_" + str(grass_variant))
-
-	hitbox.input_event.connect(_on_hitbox_input_event)
 	sprite.animation_finished.connect(_on_animation_finished)
-
-
-func _on_hitbox_input_event(
-	_viewport: Node,
-	event: InputEvent,
-	_shape_idx: int
-) -> void:
-
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			if is_cut:
-				return
-			cut_grass()
 
 
 func cut_grass() -> void:
 	if is_cut:
 		return
-
 	is_cut = true
 	sprite.play("cut_" + str(grass_variant))
 
@@ -41,5 +28,5 @@ func cut_grass() -> void:
 
 
 func _on_animation_finished() -> void:
-	if sprite.animation == "cut":
+	if sprite.animation.begins_with("cut_"):
 		queue_free()
