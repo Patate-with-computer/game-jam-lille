@@ -1124,9 +1124,8 @@ script = ExtResource("1_tuyoq")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1004186]
 position = Vector2(0, -23)
 sprite_frames = SubResource("SpriteFrames_pyhec")
-animation = &"hit_right_up"
-frame = 1
-frame_progress = 0.7848717
+animation = &"hit_right"
+autoplay = "hit_right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1758930819]
 position = Vector2(0, -6)
