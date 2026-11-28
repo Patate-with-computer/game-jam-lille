@@ -13,11 +13,12 @@ var current_action := ""
 var base_facing_direction := "front"
 var mirror_on_axis := false
 var is_dead := false
+var main: Node
 
 func _ready() -> void:
 	animation.animation_finished.connect(_when_animation_end)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if is_dead: return
 	if Input.is_action_just_pressed("attack"): do_hit()
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -26,7 +27,14 @@ func _physics_process(_delta: float) -> void:
 		velocity = Vector2.ZERO
 	else:
 		velocity = direction * SPEED
-	move_and_slide()
+
+	# Déplacement bloqué par les murs, axe par axe
+	var motion := velocity * delta
+	if not main.is_wall_at(global_position + Vector2(motion.x, 0)):
+		global_position.x += motion.x
+	if not main.is_wall_at(global_position + Vector2(0, motion.y)):
+		global_position.y += motion.y
+
 	if direction != Vector2.ZERO and current_action != "is_hit":
 		_update_facing_direction(direction)
 	if current_action != "":

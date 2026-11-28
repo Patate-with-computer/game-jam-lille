@@ -3,6 +3,11 @@ extends Node2D
 @export var grass_scene: PackedScene = preload("res://scenes/grass.tscn")
 @export var map_scene: PackedScene = preload("res://scenes/map_1.tscn")
 @export var enemy_scene: PackedScene = preload("res://scenes/enemy.tscn")
+@export var player_scene: PackedScene = preload("res://scenes/player.tscn")
+@export var camera_zoom: float = 3.0
+
+var player: CharacterBody2D
+var walls: Dictionary = {}   # Vector2i -> true
 
 @export_range(0.0, 1.0) var grass_density: float = 0.1
 
@@ -24,6 +29,7 @@ func _ready() -> void:
 	load_map()
 	generate_grass()
 	build_grid()
+	spawn_player()
 	spawn_enemies()
 
 
@@ -55,6 +61,26 @@ func cell_to_world(cell: Vector2i) -> Vector2:
 func is_walkable(cell: Vector2i) -> bool:
 	return walkable.has(cell)
 
+func is_wall_at(world_pos: Vector2) -> bool:
+	return walls.has(grid.local_to_map(grid.to_local(world_pos)))
+
+
+func spawn_player() -> void:
+	player = player_scene.instantiate()
+	add_child(player)
+	player.main = self
+
+	var spawn := map.find_child("PlayerSpawn", true, false) as Marker2D
+	if spawn != null:
+		player.global_position = spawn.global_position
+	else:
+		push_warning("PlayerSpawn introuvable, spawn aléatoire.")
+		player.global_position = cell_to_world(free_cells.pick_random())
+
+	var cam := Camera2D.new()
+	cam.zoom = Vector2(camera_zoom, camera_zoom)
+	player.add_child(cam)
+
 
 func build_grid() -> void:
 	var layers := map.find_children("*", "TileMapLayer", true, false)
@@ -64,7 +90,6 @@ func build_grid() -> void:
 	var poly_node := zone.get_node("CollisionPolygon2D") as CollisionPolygon2D
 	var polygon := poly_node.polygon
 
-	var walls := {}
 	for layer: TileMapLayer in layers:
 		for cell in layer.get_used_cells():
 			var data := layer.get_cell_tile_data(cell)

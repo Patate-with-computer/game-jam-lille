@@ -13,3 +13,6 @@ tile_map_data = PackedByteArray("AADw//D/AAAHAAoAAADx//D/AAAHAAoAAADy//D/AAAIAAo
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SpwanZones/EnemySpawnZone" index="0" unique_id=1547932767]
 polygon = PackedVector2Array(-154, -122, -156, 21, -203, 23, -203, 801, -42, 803, -55, 937, 172, 936, 170, 874, 542, 877, 542, 804, 813, 808, 826, 868, 994, 872, 984, 746, 1079, 744, 1083, 562, 1115, 556, 1115, 117, 1147, 99, 1141, -46, 971, -42, 962, 32, 805, 27, 792, -39, 645, -42, 627, -120, 426, -122, 323, -53, 48, -48, 27, -115)
+
+[node name="PlayerSpawn" type="Marker2D" parent="SpwanZones" index="1" unique_id=1614722654]
+position = Vector2(-143, 866)
