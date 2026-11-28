@@ -4,7 +4,7 @@ extends Node2D
 @onready var hitbox: Area2D = $Hitbox
 
 var is_cut: bool = false
-var nbr_of_grass: int = 2
+var nbr_of_grass: int = 3
 
 var grass_variant: int = 1
 
