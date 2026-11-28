@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c77r8kf3dm8tu"]
 
-[ext_resource type="Texture2D" uid="uid://cfun72kqagn58" path="res://grass.png" id="1_e1kak"]
+[ext_resource type="Texture2D" uid="uid://cfun72kqagn58" path="res://img/grass.png" id="1_e1kak"]
 [ext_resource type="Script" uid="uid://dm71f7gkxmewg" path="res://src/grass.gd" id="1_yarb5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e1kak"]
@@ -150,3 +150,4 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=33433224]
 shape = SubResource("RectangleShape2D_ub5hg")
+debug_color = Color(0, 0.6, 0.69803923, 0)
