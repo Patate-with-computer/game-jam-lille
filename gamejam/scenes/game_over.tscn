@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://brbac1678j25x"]
+
+[ext_resource type="Script" uid="uid://txquwq70xle" path="res://src/game_over.gd" id="1_xeevv"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1619145763]
+script = ExtResource("1_xeevv")
+
+[node name="Title" type="Label" parent="." unique_id=1658326310]
+offset_left = 1.0
+offset_right = 93.0
+offset_bottom = 23.0
+text = "GAME OVER"
+
+[node name="Question" type="Label" parent="." unique_id=472650899]
+offset_left = 21.0
+offset_top = 43.0
+offset_right = 78.0
+offset_bottom = 66.0
+text = "Restart"
+
+[node name="Buttons" type="HBoxContainer" parent="." unique_id=523525806]
+offset_left = 15.0
+offset_top = 85.0
+offset_right = 85.0
+offset_bottom = 125.0
+
+[node name="YesButton" type="Button" parent="Buttons" unique_id=548926288]
+layout_mode = 2
+text = "Yes"
+
+[node name="NoButton" type="Button" parent="Buttons" unique_id=771043683]
+layout_mode = 2
+text = "No"

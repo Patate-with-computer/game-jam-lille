@@ -22,6 +22,12 @@ const HURT_DURATION := 0.3
 
 signal lives_changed(lives: int)
 
+const DEATH_FALL_TIME := 1.2
+const DEATH_SLOWMO := 0.3
+const DEATH_PAUSE := 0.8
+
+signal died
+
 @onready var animation: AnimatedSprite2D = $AnimatedSprite2D
 @onready var body_shape: CollisionShape2D = $CollisionShape2D
 
@@ -277,4 +283,31 @@ func do_die() -> void:
 	is_dead = true
 	current_action = ""
 	velocity = Vector2.ZERO
+	knockback = Vector2.ZERO
+	attack_area.monitoring = false
+	animation.modulate.a = 1.0
 	_play_hurt()
+
+	Engine.time_scale = DEATH_SLOWMO
+
+	var side := -1.0 if facing_vector.x >= 0.0 else 1.0
+	var start_pos := animation.position
+
+	var fall := create_tween()
+	fall.set_ignore_time_scale(true)
+	fall.set_parallel(true)
+	fall.tween_method(_set_fall.bind(side, start_pos), 0.0, 1.0, DEATH_FALL_TIME) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	fall.tween_property(animation, "modulate", Color(0.35, 0.35, 0.4), DEATH_FALL_TIME)
+	await fall.finished
+
+	await get_tree().create_timer(DEATH_PAUSE, true, false, true).timeout
+
+	Engine.time_scale = 1.0
+	died.emit()
+
+
+func _set_fall(t: float, side: float, start_pos: Vector2) -> void:
+	var angle := deg_to_rad(90.0) * side * t
+	animation.rotation = angle
+	animation.position = start_pos.rotated(angle)
