@@ -15,6 +15,22 @@ extends Node2D
 @onready var grass_container: Node2D = $GrassContainer
 @onready var enemy_container: Node2D = $Enemies
 
+const MAX_HEARTS := 8
+
+var hole_nodes: Array = []
+
+const HoleScript := preload("res://src/hole.gd")
+
+@export var worm_scene: PackedScene = preload("res://scenes/worm.tscn")
+@export var play_as_worm: bool = false
+
+@export var hole_scene_paths: Array[String] = ["", "", ""]
+# @export var hole_scene_paths: Array[String] = ["res://scenes/maze_1.tscn", "", ""]
+
+const TRANSFORM_KEY := KEY_T
+
+var hint_label: Label
+
 var map: Node2D
 var grid: TileMapLayer
 var player: CharacterBody2D
@@ -35,11 +51,32 @@ func _ready() -> void:
 	load_map()
 	generate_grass()
 	build_grid()
+	spawn_holes()
 	spawn_player()
 	create_hud()
 	spawn_enemies()
 
+func spawn_holes() -> void:
+	var positions: Array[Vector2] = []
 
+	var spots := map.find_child("HoleSpots", true, false)
+	if spots != null:
+		for s in spots.get_children():
+			if s is Marker2D:
+				positions.append(s.global_position)
+
+	while positions.size() < 3:
+		positions.append(cell_to_world(free_cells.pick_random()))
+
+	for i in 3:
+		var hole := HoleScript.new()
+		hole.hole_id = i
+		hole_nodes.append(hole)
+		if i < hole_scene_paths.size():
+			hole.target_scene = hole_scene_paths[i]
+		add_child(hole)
+		hole.global_position = positions[i]
+		move_child(hole, 1)
 
 func load_map() -> void:
 	map = map_scene.instantiate()
@@ -96,7 +133,20 @@ func create_hud() -> void:
 
 		hearts.append(heart)
 
-	player.lives_changed.connect(_on_lives_changed)
+	hint_label = Label.new()
+	hint_label.text = " "
+	hint_label.add_theme_font_size_override("font_size", 18)
+	hint_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	hint_label.add_theme_constant_override("outline_size", 6)
+	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	layer.add_child(hint_label)
+	hint_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	hint_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	hint_label.offset_right = -HEART_MARGIN
+	hint_label.offset_top = HEART_MARGIN * 2.0 + HEART_SIZE
+	_update_hint()
+	_on_lives_changed(player.lives)
+
 
 
 func _on_lives_changed(new_lives: int) -> void:
@@ -174,24 +224,78 @@ func build_grid() -> void:
 
 
 func spawn_player() -> void:
-	player = player_scene.instantiate()
-	add_child(player)
+	var id: int = HoleScript.last_hole_id
+	var lives_back: int = HoleScript.saved_lives
+	HoleScript.last_hole_id = -1
+	HoleScript.saved_lives = -1
 
-	player.main = self
+	if id >= 0 and id < hole_nodes.size():
+		_spawn_character(worm_scene, hole_nodes[id].global_position, lives_back)
+		player.emerge()
+		return
 
-	player.died.connect(_on_player_died)
-
+	var pos: Vector2
 	var spawn := map.find_child("PlayerSpawn", true, false) as Marker2D
-
 	if spawn != null:
-		player.global_position = spawn.global_position
+		pos = spawn.global_position
 	else:
-		push_warning("PlayerSpawn introuvable, spawn aléatoire.")
-		player.global_position = cell_to_world(free_cells.pick_random())
+		pos = cell_to_world(free_cells.pick_random())
+
+	_spawn_character(worm_scene if play_as_worm else player_scene, pos, -1)
+
+
+func _spawn_character(scene: PackedScene, pos: Vector2, keep_lives: int) -> void:
+	player = scene.instantiate()
+	add_child(player)
+	player.main = self
+	player.global_position = pos
+	if keep_lives > 0:
+		player.lives = keep_lives
+	player.lives_changed.connect(_on_lives_changed)
+
+	if player.has_signal("died"):
+		player.died.connect(_on_player_died)
+	if player.has_signal("worm_died"):
+		player.worm_died.connect(_on_player_died)
 
 	var cam := Camera2D.new()
 	cam.zoom = Vector2(camera_zoom, camera_zoom)
 	player.add_child(cam)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo \
+			and event.physical_keycode == TRANSFORM_KEY:
+		switch_character()
+
+
+func switch_character() -> void:
+	if player == null or player.is_dead or not player.is_physics_processing():
+		return
+	if player.invincible:
+		return
+	if "current_action" in player and player.current_action != "":
+		return
+
+	var old := player
+	var pos := old.global_position
+	var lives_left: int = old.lives
+	var to_worm := not old.is_in_group("worm")
+
+	old.set_physics_process(false)
+	old.hide()
+	old.queue_free()
+
+	_spawn_character(worm_scene if to_worm else player_scene, pos, lives_left)
+	_on_lives_changed(player.lives)
+	_update_hint()
+
+
+func _update_hint() -> void:
+	var key := OS.get_keycode_string(TRANSFORM_KEY)
+	if player.is_in_group("worm"):
+		hint_label.text = "[%s] Redevenir humain" % key
+	else:
+		hint_label.text = "[%s] Se transformer en worm" % key
 
 func _on_player_died() -> void:
 	if game_over_instance != null:
