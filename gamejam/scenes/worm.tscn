@@ -245,7 +245,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1h5b5")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"getting_out_of_dirt",
 "speed": 9.0
 }, {
@@ -295,7 +295,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gj3of")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"going_in_dirt",
 "speed": 12.0
 }, {
@@ -318,7 +318,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cpqwg")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -341,21 +341,23 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_frp2r")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"moving",
 "speed": 8.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s6o1i"]
+radius = 3.0
 
 [node name="worm" type="CharacterBody2D" unique_id=1971293159]
 script = ExtResource("1_fb06d")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1394508220]
-position = Vector2(4, -25)
+position = Vector2(1, -5.0000005)
+scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_6sxr4")
-animation = &"death"
+animation = &"moving"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1495720976]
-position = Vector2(1, -13)
+position = Vector2(0, -3)
 shape = SubResource("CircleShape2D_s6o1i")

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b6scys75njqy0"]
 
 [ext_resource type="Texture2D" uid="uid://4ul5o0tafh7w" path="res://assets/sprites/mazes/maze_1.png" id="1_3md5i"]
+[ext_resource type="Script" uid="uid://darb7u0ggqkwb" path="res://src/maze_puzzle_1.gd" id="1_q870v"]
+[ext_resource type="PackedScene" uid="uid://dpo4ewoq4c2sa" path="res://scenes/worm.tscn" id="2_yl08v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pyhec"]
 size = Vector2(23, 87)
@@ -20,10 +22,17 @@ size = Vector2(37.5, 9)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c1mwc"]
 size = Vector2(9, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mesrw"]
+size = Vector2(45, 32)
+
 [node name="maze_puzzle_1" type="Node2D" unique_id=1742629123]
+script = ExtResource("1_q870v")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=676605977]
 texture = ExtResource("1_3md5i")
+
+[node name="worm" parent="." unique_id=1971293159 instance=ExtResource("2_yl08v")]
+position = Vector2(-232, 15)
 
 [node name="maze_1_walls" type="Node2D" parent="." unique_id=253531965]
 
@@ -59,6 +68,18 @@ shape = SubResource("RectangleShape2D_64870")
 
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1555018973]
 position = Vector2(-191, -38)
+shape = SubResource("RectangleShape2D_64870")
+
+[node name="CollisionShape2D161" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=639817893]
+position = Vector2(-193, -39)
+shape = SubResource("RectangleShape2D_64870")
+
+[node name="CollisionShape2D162" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2113028426]
+position = Vector2(-189, -36)
+shape = SubResource("RectangleShape2D_64870")
+
+[node name="CollisionShape2D163" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2072715062]
+position = Vector2(-190, -40)
 shape = SubResource("RectangleShape2D_64870")
 
 [node name="CollisionShape2D10" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=692600313]
@@ -149,6 +170,26 @@ shape = SubResource("SegmentShape2D_pyhec")
 position = Vector2(57.25, 103)
 shape = SubResource("RectangleShape2D_0m32k")
 
+[node name="CollisionShape2D229" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=897744565]
+position = Vector2(61, 99)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D230" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1248934413]
+position = Vector2(61, 96)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D231" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2107044471]
+position = Vector2(51, 123)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D232" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1437527588]
+position = Vector2(47, 125)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D233" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1878532632]
+position = Vector2(-24, 124)
+shape = SubResource("RectangleShape2D_0m32k")
+
 [node name="CollisionShape2D31" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=194817090]
 position = Vector2(52, 120)
 shape = SubResource("RectangleShape2D_0m32k")
@@ -163,6 +204,14 @@ shape = SubResource("RectangleShape2D_0m32k")
 
 [node name="CollisionShape2D48" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=168836918]
 position = Vector2(-108, 57)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D175" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1384014091]
+position = Vector2(-108, 67)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D176" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=577171469]
+position = Vector2(-108, 65)
 shape = SubResource("RectangleShape2D_0m32k")
 
 [node name="CollisionShape2D55" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=388087382]
@@ -197,6 +246,10 @@ shape = SubResource("RectangleShape2D_0m32k")
 position = Vector2(-132, -3)
 shape = SubResource("RectangleShape2D_0m32k")
 
+[node name="CollisionShape2D156" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=240675693]
+position = Vector2(-135, -5)
+shape = SubResource("RectangleShape2D_0m32k")
+
 [node name="CollisionShape2D67" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=184061795]
 position = Vector2(-65, -9)
 shape = SubResource("RectangleShape2D_0m32k")
@@ -213,12 +266,32 @@ shape = SubResource("RectangleShape2D_0m32k")
 position = Vector2(5, -81)
 shape = SubResource("RectangleShape2D_0m32k")
 
+[node name="CollisionShape2D188" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1956950618]
+position = Vector2(18, -62)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D189" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=65876913]
+position = Vector2(18, -59)
+shape = SubResource("RectangleShape2D_0m32k")
+
 [node name="CollisionShape2D85" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=444668077]
 position = Vector2(100, 13)
 shape = SubResource("RectangleShape2D_0m32k")
 
 [node name="CollisionShape2D91" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=645928567]
 position = Vector2(125, -8)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D212" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1510581427]
+position = Vector2(88, -40)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D213" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1483118596]
+position = Vector2(91, -47)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D214" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1142596080]
+position = Vector2(91, -47)
 shape = SubResource("RectangleShape2D_0m32k")
 
 [node name="CollisionShape2D92" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1552558851]
@@ -238,7 +311,51 @@ position = Vector2(52, 9)
 shape = SubResource("RectangleShape2D_0m32k")
 
 [node name="CollisionShape2D87" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=342433523]
-position = Vector2(85, -46)
+position = Vector2(42, -25)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D215" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1280816445]
+position = Vector2(163, -22)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D216" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=932307088]
+position = Vector2(133, -17)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D217" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=480147698]
+position = Vector2(132, 18)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D218" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1669069553]
+position = Vector2(168, 23)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D219" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=674485283]
+position = Vector2(168, 23)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D220" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=678337771]
+position = Vector2(194, 19)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D221" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=946122599]
+position = Vector2(206, 14)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D222" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2039433845]
+position = Vector2(221, 6)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D226" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=903547217]
+position = Vector2(228, -1)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D223" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=298541675]
+position = Vector2(183, -30)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D224" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1355835204]
+position = Vector2(220, -30)
 shape = SubResource("RectangleShape2D_0m32k")
 
 [node name="CollisionShape2D88" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=243787749]
@@ -289,6 +406,10 @@ shape = SubResource("RectangleShape2D_0m32k")
 position = Vector2(-148, -23)
 shape = SubResource("RectangleShape2D_0m32k")
 
+[node name="CollisionShape2D155" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=73688390]
+position = Vector2(-149, -25)
+shape = SubResource("RectangleShape2D_0m32k")
+
 [node name="CollisionShape2D63" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1739545438]
 position = Vector2(-96, -68)
 shape = SubResource("RectangleShape2D_0m32k")
@@ -325,6 +446,46 @@ shape = SubResource("RectangleShape2D_0m32k")
 position = Vector2(-142, 76)
 shape = SubResource("RectangleShape2D_0m32k")
 
+[node name="CollisionShape2D124" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=861404604]
+position = Vector2(-49, 74)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D130" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1404037051]
+position = Vector2(-49, 74)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D131" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1303922665]
+position = Vector2(-84, -9)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D132" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1467812442]
+position = Vector2(-142, 58)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D133" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=387960585]
+position = Vector2(-62, 77)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D125" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=919151061]
+position = Vector2(-48, 81)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D126" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1491842840]
+position = Vector2(-48, 89)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D127" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=922129168]
+position = Vector2(-61, 70)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D128" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=237765841]
+position = Vector2(-143, 67)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D129" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=624746581]
+position = Vector2(-64, 85)
+shape = SubResource("RectangleShape2D_0m32k")
+
 [node name="CollisionShape2D49" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1929065417]
 position = Vector2(-81, 93)
 shape = SubResource("RectangleShape2D_0m32k")
@@ -359,6 +520,38 @@ shape = SubResource("RectangleShape2D_0m32k")
 
 [node name="CollisionShape2D43" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1483012764]
 position = Vector2(-212, 119)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D235" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1208535572]
+position = Vector2(-245, 37)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D240" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1786934911]
+position = Vector2(-245, -12)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D241" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1115067288]
+position = Vector2(-198, -64)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D242" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1589814624]
+position = Vector2(-164, -78)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D236" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1820531554]
+position = Vector2(-243, 40)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D237" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=552462609]
+position = Vector2(-240, 43)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D238" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1380038115]
+position = Vector2(-238, 46)
+shape = SubResource("RectangleShape2D_0m32k")
+
+[node name="CollisionShape2D239" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2006348785]
+position = Vector2(-235, 50)
 shape = SubResource("RectangleShape2D_0m32k")
 
 [node name="CollisionShape2D44" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=600092082]
@@ -409,6 +602,14 @@ shape = SubResource("RectangleShape2D_0m32k")
 position = Vector2(117.5, 47)
 shape = SubResource("RectangleShape2D_c1mwc")
 
+[node name="CollisionShape2D227" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1197490167]
+position = Vector2(116, 32)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D228" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2027880105]
+position = Vector2(136, 88)
+shape = SubResource("RectangleShape2D_c1mwc")
+
 [node name="CollisionShape2D103" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=407843838]
 position = Vector2(82, 55)
 shape = SubResource("RectangleShape2D_c1mwc")
@@ -449,6 +650,10 @@ shape = SubResource("RectangleShape2D_c1mwc")
 position = Vector2(-16, 84)
 shape = SubResource("RectangleShape2D_c1mwc")
 
+[node name="CollisionShape2D234" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1389536720]
+position = Vector2(-14, 76)
+shape = SubResource("RectangleShape2D_c1mwc")
+
 [node name="CollisionShape2D115" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1124496425]
 position = Vector2(0, 61)
 shape = SubResource("RectangleShape2D_c1mwc")
@@ -459,6 +664,302 @@ shape = SubResource("RectangleShape2D_c1mwc")
 
 [node name="CollisionShape2D117" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=724219443]
 position = Vector2(-13, 126)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D142" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=657232868]
+position = Vector2(-181, 60)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D143" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1460379399]
+position = Vector2(-157, 52)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D157" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1192079618]
+position = Vector2(-149, 39)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D158" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1294458960]
+position = Vector2(-151, 44)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D159" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=974644315]
+position = Vector2(-152, 47)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D160" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=576715980]
+position = Vector2(-154, 50)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D152" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2096387197]
+position = Vector2(-146, 6)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D153" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=602344257]
+position = Vector2(-134, -39)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D154" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1758962849]
+position = Vector2(-134, -50)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D149" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1802581899]
+position = Vector2(-152, -40)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D164" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1644411015]
+position = Vector2(-152, -65)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D165" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1703976746]
+position = Vector2(-156, -83)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D166" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=338394215]
+position = Vector2(-98, -23)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D167" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1266509009]
+position = Vector2(-117, 27)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D168" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2069713723]
+position = Vector2(-102, 27)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D169" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=442957129]
+position = Vector2(-109, 27)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D170" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1980575177]
+position = Vector2(-76, 51)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D171" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=576430224]
+position = Vector2(-70, 49)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D172" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1970746023]
+position = Vector2(-51, 55)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D173" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1900572581]
+position = Vector2(-43, 55)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D174" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2109419445]
+position = Vector2(2, 38)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D179" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1055572759]
+position = Vector2(-63, -72)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D180" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=609933148]
+position = Vector2(-58, -73)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D181" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=373845098]
+position = Vector2(-50, -90)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D182" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1800465440]
+position = Vector2(-24, -45)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D183" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1946437148]
+position = Vector2(-14, -46)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D190" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=817281875]
+position = Vector2(111, -19)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D191" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1266097688]
+position = Vector2(111, -37)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D192" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=551444394]
+position = Vector2(123, -67)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D193" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=625158868]
+position = Vector2(122, -44)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D194" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=525844295]
+position = Vector2(118, -41)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D195" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1427390146]
+position = Vector2(115, -39)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D196" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=880685262]
+position = Vector2(71, -50)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D197" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=556683117]
+position = Vector2(51, -52)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D198" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=529611642]
+position = Vector2(60, -52)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D199" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1492175195]
+position = Vector2(65, -51)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D200" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1644669118]
+position = Vector2(50, -21)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D201" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1921931934]
+position = Vector2(63, -21)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D202" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1196638779]
+position = Vector2(32, -29)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D203" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=854047574]
+position = Vector2(18, -30)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D204" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=691441674]
+position = Vector2(23, -30)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D205" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=726853819]
+position = Vector2(19, 1)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D206" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=307900378]
+position = Vector2(23, -21)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D207" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1084818063]
+position = Vector2(112, -99)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D208" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1480456923]
+position = Vector2(115, -97)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D209" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=769813939]
+position = Vector2(118, -95)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D210" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=676245777]
+position = Vector2(120, -92)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D225" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=841739072]
+position = Vector2(228, -11)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D211" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=472522111]
+position = Vector2(115, -19)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D184" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=361834237]
+position = Vector2(4, -38)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D185" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1541665629]
+position = Vector2(6, -50)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D186" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1216709340]
+position = Vector2(9, -50)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D187" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=441186047]
+position = Vector2(9, -38)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D150" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=853658935]
+position = Vector2(-165, -39)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D243" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1176435909]
+position = Vector2(-165, -39)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D244" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1671211136]
+position = Vector2(-84, -26)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D245" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1499118162]
+position = Vector2(-91, -26)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D151" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1167753956]
+position = Vector2(-115, -53)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D144" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1307876354]
+position = Vector2(-116, -23)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D145" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1758890195]
+position = Vector2(-147, 13)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D146" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1941147988]
+position = Vector2(-135, 9)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D147" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2051721570]
+position = Vector2(-136, 45)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D177" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1614189338]
+position = Vector2(-134, 63)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D178" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=355635829]
+position = Vector2(-142, 43)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D148" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=2125793531]
+position = Vector2(-137, 17)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D141" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1121338589]
+position = Vector2(-189, 61)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D134" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=95453015]
+position = Vector2(-175, 83)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D135" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=634056581]
+position = Vector2(-175, 58)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D136" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1773205213]
+position = Vector2(-196, 65)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D137" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1066925861]
+position = Vector2(-216, 65)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D138" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1618794241]
+position = Vector2(-214, 78)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D139" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1413244162]
+position = Vector2(-213, 98)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D140" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=19921413]
+position = Vector2(-195, 83)
+shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="CollisionShape2D246" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=947698202]
+position = Vector2(-195, 90)
 shape = SubResource("RectangleShape2D_c1mwc")
 
 [node name="CollisionShape2D107" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=847956240]
@@ -520,3 +1021,12 @@ shape = SubResource("RectangleShape2D_c1mwc")
 [node name="CollisionShape2D102" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1878044562]
 position = Vector2(116, 62)
 shape = SubResource("RectangleShape2D_c1mwc")
+
+[node name="exit_zone" type="Area2D" parent="." unique_id=123445313]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_zone" unique_id=1581417774]
+position = Vector2(167, -1)
+shape = SubResource("RectangleShape2D_mesrw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=477461990]
+zoom = Vector2(2.3, 2.3)
