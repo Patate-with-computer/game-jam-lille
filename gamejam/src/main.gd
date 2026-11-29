@@ -24,7 +24,7 @@ const HoleScript := preload("res://src/hole.gd")
 @export var worm_scene: PackedScene = preload("res://scenes/worm.tscn")
 @export var play_as_worm: bool = false
 
-@export var hole_scene_paths: Array[String] = ["res://scenes/maze_puzzle_3.tscn", "res://scenes/maze_puzzle_3.tscn", "res://scenes/maze_puzzle_3.tscn"]
+@export var hole_scene_paths: Array[String] = ["res://scenes/maze_puzzle_1.tscn", "res://scenes/maze_puzzle_3.tscn", "res://scenes/maze_puzzle_3.tscn"]
 # @export var hole_scene_paths: Array[String] = ["res://scenes/maze_1.tscn", "", ""]
 
 const TRANSFORM_KEY := KEY_T
@@ -55,6 +55,77 @@ func _ready() -> void:
 	spawn_player()
 	create_hud()
 	spawn_enemies()
+
+
+const MAX_KEYS := 3
+const KEY_SIZE := 28.0
+const KEY_SPACING := 8.0
+const KEY_MARGIN := 16.0
+const KEY_ON := Color(1.0, 0.82, 0.2)
+const KEY_OFF := Color(0.3, 0.3, 0.3, 0.6)
+
+var keys: Array[Node2D] = []
+
+
+func _key_rect(x1: float, y1: float, x2: float, y2: float) -> Polygon2D:
+	var p := Polygon2D.new()
+	p.polygon = PackedVector2Array([
+		Vector2(x1, y1), Vector2(x2, y1), Vector2(x2, y2), Vector2(x1, y2)
+	])
+	return p
+
+
+func make_key() -> Node2D:
+	var key := Node2D.new()
+
+	var ring := Line2D.new()
+	var pts := PackedVector2Array()
+	for i in 24:
+		var a := TAU * i / 24.0
+		pts.append(Vector2(cos(a), sin(a)) * 6.0)
+	ring.points = pts
+	ring.closed = true
+	ring.width = 3.5
+	ring.position = Vector2(0, -9)
+	key.add_child(ring)
+
+	key.add_child(_key_rect(-1.75, -3.0, 1.75, 12.0))
+	key.add_child(_key_rect(1.75, 5.0, 6.0, 7.5))
+	key.add_child(_key_rect(1.75, 9.5, 5.0, 12.0))
+
+	key.scale = Vector2.ONE * KEY_SIZE / 28.0
+	return key
+
+
+func _set_key_color(key: Node2D, color: Color) -> void:
+	for c in key.get_children():
+		if c is Polygon2D:
+			c.color = color
+		elif c is Line2D:
+			c.default_color = color
+
+
+func create_keys(layer: CanvasLayer) -> void:
+	for i in MAX_KEYS:
+		var key := make_key()
+		key.position = Vector2(
+			KEY_MARGIN + KEY_SIZE / 2.0 + i * (KEY_SIZE + KEY_SPACING),
+			KEY_MARGIN + KEY_SIZE / 2.0 + 2.0
+		)
+		layer.add_child(key)
+		keys.append(key)
+
+	for i in MAX_KEYS:
+		_set_key_color(keys[i], KEY_ON if i < HoleScript.keys_collected else KEY_OFF)
+
+	if HoleScript.key_just_earned:
+		HoleScript.key_just_earned = false
+		var k := keys[HoleScript.keys_collected - 1]
+		var base := k.scale
+		k.scale = base * 2.0
+		var t := create_tween()
+		t.tween_property(k, "scale", base, 0.4) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func spawn_holes() -> void:
 	var positions: Array[Vector2] = []
@@ -144,6 +215,7 @@ func create_hud() -> void:
 	hint_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	hint_label.offset_right = -HEART_MARGIN
 	hint_label.offset_top = HEART_MARGIN * 2.0 + HEART_SIZE
+	create_keys(layer)
 	_update_hint()
 	_on_lives_changed(player.lives)
 
@@ -306,6 +378,8 @@ func _on_player_died() -> void:
 	if game_over_instance != null:
 		return
 
+	HoleScript.keys_collected = 0
+	HoleScript.key_just_earned = false
 	Engine.time_scale = 1.0
 
 	game_over_instance = game_over_scene.instantiate()

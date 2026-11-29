@@ -4,15 +4,31 @@ extends Node2D
 @export var prompt_text: String = "Appuie sur E pour entrer dans le trou"
 @export var action_name: String = "interact"
 
-
 static var last_hole_id := -1
 static var saved_lives := -1
+static var keys_collected := 0
+static var key_just_earned := false
 
 var hole_id := -1
 
 var player: CharacterBody2D
 var prompt: Label
 var entering := false
+
+
+static var last_hole_id := -1
+static var saved_lives := -1
+static var keys_collected := 0
+static var key_just_earned := false
+static var keys_done: Array[int] = []
+
+
+static func earn_key() -> void:
+	if keys_collected >= 3 or last_hole_id in keys_done:
+		return
+	keys_done.append(last_hole_id)
+	keys_collected += 1
+	key_just_earned = true
 
 
 func _ready() -> void:
@@ -81,7 +97,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 
 func _process(_delta: float) -> void:
-	if player == null or entering or player.is_dead:
+	if player == null or entering or player.is_dead or not player.can_move:
 		return
 	if Input.is_action_just_pressed(action_name):
 		_enter()
