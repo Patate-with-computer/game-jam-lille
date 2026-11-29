@@ -24,7 +24,7 @@ const CORPSE_TIME := 10.0
 
 const APPLE_SCRIPT := preload("res://src/apple.gd")
 
-@export_range(0.0, 1.0) var apple_drop_chance: float = 0.7
+@export_range(0.0, 1.0) var apple_drop_chance: float = 0.1
 
 const DIRECTIONS: Array[Vector2i] = [
 	Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT
@@ -321,5 +321,4 @@ func _drop_apple() -> void:
 	var apple := APPLE_SCRIPT.new()
 	main.add_child(apple)
 	apple.global_position = global_position
-	# au-dessus du cadavre et de l'herbe, sous les ennemis vivants et le joueur
 	main.move_child(apple, main.enemy_container.get_index())

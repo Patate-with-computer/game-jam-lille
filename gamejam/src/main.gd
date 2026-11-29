@@ -23,6 +23,10 @@ var end_msg_tween: Tween
 @onready var grass_container: Node2D = $GrassContainer
 @onready var enemy_container: Node2D = $Enemies
 
+const BallScript := preload("res://src/ball.gd")
+
+@export var NBR_BALLS: int = 10
+
 const MAX_HEARTS := 8
 
 var hole_nodes: Array = []
@@ -63,6 +67,35 @@ func _ready() -> void:
 	spawn_player()
 	create_hud()
 	spawn_enemies()
+	spawn_balls()
+
+func spawn_balls() -> void:
+	if free_cells.is_empty():
+		return
+
+	var used: Array[Vector2i] = []
+
+	for i in NBR_BALLS:
+		var found := false
+		var cell := Vector2i.ZERO
+
+		for attempt in 30:
+			var c: Vector2i = free_cells.pick_random()
+			if not used.has(c) and not occupied.has(c):
+				cell = c
+				found = true
+				break
+
+		if not found:
+			continue
+
+		used.append(cell)
+
+		var ball := BallScript.new()
+		ball.main = self
+		add_child(ball)
+		ball.global_position = cell_to_world(cell)
+		move_child(ball, enemy_container.get_index())
 
 
 const MAX_KEYS := 3

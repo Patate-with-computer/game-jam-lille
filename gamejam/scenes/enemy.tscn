@@ -163,6 +163,7 @@ size = Vector2(11, 10)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1695700488]
 script = ExtResource("1_md0e3")
+apple_drop_chance = 0.34
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1221964747]
 sprite_frames = SubResource("SpriteFrames_ub5hg")
