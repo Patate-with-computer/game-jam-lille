@@ -235,3 +235,10 @@ func _on_animation_finished() -> void:
 		exited_puzzle.emit()
 		if waiting_for_transition != null:
 			get_tree().change_scene_to_packed(waiting_for_transition)
+
+func heal(amount: int = 1) -> bool:
+	if is_dead or lives >= MAX_LIVES:
+		return false
+	lives = mini(lives + amount, MAX_LIVES)
+	lives_changed.emit(lives)
+	return true

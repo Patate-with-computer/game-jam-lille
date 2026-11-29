@@ -21,6 +21,11 @@ const DEATH_PUSH := 14.0
 const DEATH_FALL_TIME := 0.3
 const CORPSE_TIME := 10.0
 
+
+const APPLE_SCRIPT := preload("res://src/apple.gd")
+
+@export_range(0.0, 1.0) var apple_drop_chance: float = 0.7
+
 const DIRECTIONS: Array[Vector2i] = [
 	Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT
 ]
@@ -174,6 +179,7 @@ func _die(from_dir: Vector2) -> void:
 	var game := main
 	reparent(game)
 	game.move_child(self, min(1, game.get_child_count() - 1))
+	_drop_apple()
 
 	var dir := from_dir.normalized()
 	if dir == Vector2.ZERO:
@@ -307,3 +313,13 @@ func _physics_process(delta: float) -> void:
 			stuck_time = 0.0
 
 	update_animation()
+
+
+func _drop_apple() -> void:
+	if randf() > apple_drop_chance:
+		return
+	var apple := APPLE_SCRIPT.new()
+	main.add_child(apple)
+	apple.global_position = global_position
+	# au-dessus du cadavre et de l'herbe, sous les ennemis vivants et le joueur
+	main.move_child(apple, main.enemy_container.get_index())
