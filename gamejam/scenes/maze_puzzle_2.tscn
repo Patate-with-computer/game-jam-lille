@@ -1,20 +1,29 @@
 [gd_scene format=3 uid="uid://6fvuhluxdqau"]
 
 [ext_resource type="Texture2D" uid="uid://c5a3pcebsd0vs" path="res://assets/sprites/mazes/maze_2.png" id="1_2ejce"]
+[ext_resource type="PackedScene" uid="uid://deotlyst3v2p8" path="res://scenes/main.tscn" id="1_f68nt"]
 [ext_resource type="PackedScene" uid="uid://dpo4ewoq4c2sa" path="res://scenes/worm.tscn" id="2_p8ai4"]
 
 [sub_resource type="GDScript" id="GDScript_p8ai4"]
 script/source = "extends Node2D
 
+const HoleScript := preload(\"res://src/hole.gd\")
 
-# Called when the node enters the scene tree for the first time.
+@export var next_scene: PackedScene
+
+@onready var worm: CharacterBody2D = $worm
+@onready var exit_zone: Area2D = $exit_zone
+
 func _ready() -> void:
-	pass # Replace with function body.
+	exit_zone.body_entered.connect(_on_exit_zone_body_entered)
+	worm.scale = worm.SCALE_IN
+	worm.emerge()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_exit_zone_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"worm\") and not worm.is_exiting_dirt:
+		HoleScript.earn_key()
+		worm.start_puzzle_exit(next_scene)
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p8ai4"]
@@ -34,6 +43,7 @@ size = Vector2(58, 29)
 
 [node name="maze_puzzle_2" type="Node2D" unique_id=1930094514]
 script = SubResource("GDScript_p8ai4")
+next_scene = ExtResource("1_f68nt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1919826992]
 texture = ExtResource("1_2ejce")

@@ -32,8 +32,7 @@ const HoleScript := preload("res://src/hole.gd")
 @export var worm_scene: PackedScene = preload("res://scenes/worm.tscn")
 @export var play_as_worm: bool = false
 
-@export var hole_scene_paths: Array[String] = ["res://scenes/maze_puzzle_1.tscn", "res://scenes/maze_puzzle_3.tscn", "res://scenes/maze_puzzle_3.tscn"]
-# @export var hole_scene_paths: Array[String] = ["res://scenes/maze_1.tscn", "", ""]
+@export var hole_scene_paths: Array[String] = ["res://scenes/maze_puzzle_1.tscn", "res://scenes/maze_puzzle_2.tscn", "res://scenes/maze_puzzle_3.tscn"]
 
 const TRANSFORM_KEY := KEY_T
 
@@ -191,7 +190,7 @@ func create_hud() -> void:
 	layer.add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 
-	var max_lives: int = player.lives
+	var max_lives: int = player.MAX_LIVES
 	var points := make_heart_points(HEART_SIZE)
 
 	for i in max_lives:
