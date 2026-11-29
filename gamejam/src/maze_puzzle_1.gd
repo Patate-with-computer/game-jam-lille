@@ -1,12 +1,15 @@
 extends Node2D
 
 @export var next_scene: PackedScene
+
 @onready var worm: CharacterBody2D = $worm
 @onready var exit_zone: Area2D = $exit_zone
 
 func _ready() -> void:
 	exit_zone.body_entered.connect(_on_exit_zone_body_entered)
-	worm.start_puzzle_entry()
+	worm.scale = worm.SCALE_IN
+	worm.emerge()
+
 
 func _on_exit_zone_body_entered(body: Node2D) -> void:
 	if body.is_in_group("worm"):

@@ -12,6 +12,8 @@ const HURT_COLOR := Color(1.0, 0.3, 0.3)
 const DEATH_SLOWMO := 0.3
 const DEATH_DARKEN_TIME := 1.2
 const DEATH_PAUSE := 0.8
+const SCALE_IN := Vector2(1.0, 1.0)
+const SCALE_OUT := Vector2(5.0, 5.0)
 
 signal burrowed
 
@@ -40,8 +42,8 @@ var main: Node
 
 func _ready() -> void:
 	add_to_group("worm")
-	collision_layer = 1 << 0
-	collision_mask = 1 << 1
+	collision_layer = 1
+	collision_mask = (1 << 0) | (1 << 1)
 	animation.animation_finished.connect(_on_animation_finished)
 
 
@@ -157,18 +159,22 @@ func start_puzzle_exit(next_scene: PackedScene = null) -> void:
 func burrow_in() -> void:
 	if is_dead:
 		return
+
 	burrowing = true
 	can_move = false
 	velocity = Vector2.ZERO
+	scale = SCALE_OUT
 	_play_animation("going_in_dirt")
 
 
 func emerge() -> void:
 	if is_dead:
 		return
+
 	emerging = true
 	can_move = false
 	velocity = Vector2.ZERO
+	scale = SCALE_IN
 	_play_animation("getting_out_of_dirt")
 
 

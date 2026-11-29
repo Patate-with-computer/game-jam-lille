@@ -249,8 +249,13 @@ func _spawn_character(scene: PackedScene, pos: Vector2, keep_lives: int) -> void
 	add_child(player)
 	player.main = self
 	player.global_position = pos
+
+	if player.is_in_group("worm"):
+		player.scale = player.SCALE_OUT
+
 	if keep_lives > 0:
 		player.lives = keep_lives
+
 	player.lives_changed.connect(_on_lives_changed)
 
 	if player.has_signal("died"):
