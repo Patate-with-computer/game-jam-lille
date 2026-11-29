@@ -4,6 +4,7 @@ extends Node2D
 @export var map_scene: PackedScene = preload("res://scenes/map_1.tscn")
 @export var enemy_scene: PackedScene = preload("res://scenes/enemy.tscn")
 @export var player_scene: PackedScene = preload("res://scenes/player.tscn")
+@export var game_over_scene: PackedScene = preload("res://scenes/game_over.tscn")
 @export var camera_zoom: float = 3.0
 
 @export_range(0.0, 1.0) var grass_density: float = 0.1
@@ -26,6 +27,8 @@ var occupied: Dictionary = {}
 var free_cells: Array = []
 var replenish_running: bool = false
 
+var game_over_instance: CanvasLayer
+
 
 func _ready() -> void:
 	randomize()
@@ -35,6 +38,7 @@ func _ready() -> void:
 	spawn_player()
 	create_hud()
 	spawn_enemies()
+
 
 
 func load_map() -> void:
@@ -172,9 +176,13 @@ func build_grid() -> void:
 func spawn_player() -> void:
 	player = player_scene.instantiate()
 	add_child(player)
+
 	player.main = self
 
+	player.died.connect(_on_player_died)
+
 	var spawn := map.find_child("PlayerSpawn", true, false) as Marker2D
+
 	if spawn != null:
 		player.global_position = spawn.global_position
 	else:
@@ -184,6 +192,17 @@ func spawn_player() -> void:
 	var cam := Camera2D.new()
 	cam.zoom = Vector2(camera_zoom, camera_zoom)
 	player.add_child(cam)
+
+func _on_player_died() -> void:
+	if game_over_instance != null:
+		return
+
+	Engine.time_scale = 1.0
+
+	game_over_instance = game_over_scene.instantiate()
+	add_child(game_over_instance)
+
+	get_tree().paused = true
 
 
 func spawn_enemies() -> void:
