@@ -13,7 +13,7 @@ const DEATH_SLOWMO := 0.3
 const DEATH_DARKEN_TIME := 1.2
 const DEATH_PAUSE := 0.8
 const SCALE_IN := Vector2(1.0, 1.0)
-const SCALE_OUT := Vector2(5.0, 5.0)
+const SCALE_OUT := Vector2(3.0, 3.0)
 
 signal burrowed
 
@@ -167,14 +167,14 @@ func burrow_in() -> void:
 	_play_animation("going_in_dirt")
 
 
-func emerge() -> void:
+func emerge(target_scale: Vector2 = SCALE_IN) -> void:
 	if is_dead:
 		return
 
 	emerging = true
 	can_move = false
 	velocity = Vector2.ZERO
-	scale = SCALE_IN
+	scale = target_scale
 	_play_animation("getting_out_of_dirt")
 
 

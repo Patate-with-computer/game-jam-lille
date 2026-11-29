@@ -24,7 +24,7 @@ const HoleScript := preload("res://src/hole.gd")
 @export var worm_scene: PackedScene = preload("res://scenes/worm.tscn")
 @export var play_as_worm: bool = false
 
-@export var hole_scene_paths: Array[String] = ["res://scenes/maze_puzzle_1.tscn", "res://scenes/maze_puzzle_1.tscn", "res://scenes/maze_puzzle_1.tscn"]
+@export var hole_scene_paths: Array[String] = ["res://scenes/maze_puzzle_3.tscn", "res://scenes/maze_puzzle_3.tscn", "res://scenes/maze_puzzle_3.tscn"]
 # @export var hole_scene_paths: Array[String] = ["res://scenes/maze_1.tscn", "", ""]
 
 const TRANSFORM_KEY := KEY_T
@@ -231,7 +231,7 @@ func spawn_player() -> void:
 
 	if id >= 0 and id < hole_nodes.size():
 		_spawn_character(worm_scene, hole_nodes[id].global_position, lives_back)
-		player.emerge()
+		player.emerge(player.SCALE_OUT)
 		return
 
 	var pos: Vector2

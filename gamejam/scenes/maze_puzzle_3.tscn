@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://l35u6fi4epjd"]
 
-[ext_resource type="Script" path="res://src/maze_puzzle_2.gd" id="1_egmhh"]
+[ext_resource type="Script" uid="uid://dtuuaowqkvkxe" path="res://src/maze_puzzle_3.gd" id="1_egmhh"]
+[ext_resource type="PackedScene" uid="uid://deotlyst3v2p8" path="res://scenes/main.tscn" id="2_7y1is"]
 [ext_resource type="Texture2D" uid="uid://bdorv5267pn4m" path="res://assets/sprites/mazes/maze_3.png" id="2_kq8gg"]
 [ext_resource type="PackedScene" uid="uid://dpo4ewoq4c2sa" path="res://scenes/worm.tscn" id="3_7y1is"]
 
@@ -15,6 +16,7 @@ size = Vector2(29.5, 83.5)
 
 [node name="maze_puzzle_3" type="Node2D" unique_id=935526206]
 script = ExtResource("1_egmhh")
+next_scene = ExtResource("2_7y1is")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1917578506]
 texture = ExtResource("2_kq8gg")

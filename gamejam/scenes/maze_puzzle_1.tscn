@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://4ul5o0tafh7w" path="res://assets/sprites/mazes/maze_1.png" id="1_3md5i"]
 [ext_resource type="Script" uid="uid://darb7u0ggqkwb" path="res://src/maze_puzzle_1.gd" id="1_q870v"]
 [ext_resource type="PackedScene" uid="uid://dpo4ewoq4c2sa" path="res://scenes/worm.tscn" id="2_yl08v"]
+[ext_resource type="PackedScene" uid="uid://deotlyst3v2p8" path="res://scenes/main.tscn" id="2_yyk11"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pyhec"]
 size = Vector2(23, 87)
@@ -22,11 +23,15 @@ size = Vector2(37.5, 9)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c1mwc"]
 size = Vector2(9, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ub5hg"]
+size = Vector2(20, 48)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mesrw"]
 size = Vector2(45, 32)
 
 [node name="maze_puzzle_1" type="Node2D" unique_id=1742629123]
 script = ExtResource("1_q870v")
+next_scene = ExtResource("2_yyk11")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=676605977]
 texture = ExtResource("1_3md5i")
@@ -1022,10 +1027,14 @@ shape = SubResource("RectangleShape2D_c1mwc")
 position = Vector2(116, 62)
 shape = SubResource("RectangleShape2D_c1mwc")
 
+[node name="CollisionShape2D247" type="CollisionShape2D" parent="maze_1_walls/StaticBody2D" unique_id=1483729877]
+position = Vector2(-255, 12)
+shape = SubResource("RectangleShape2D_ub5hg")
+
 [node name="exit_zone" type="Area2D" parent="." unique_id=123445313]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit_zone" unique_id=1581417774]
-position = Vector2(167, -1)
+position = Vector2(164, 1)
 shape = SubResource("RectangleShape2D_mesrw")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=477461990]
