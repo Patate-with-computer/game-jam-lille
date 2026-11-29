@@ -5,6 +5,14 @@ extends Node2D
 @export var enemy_scene: PackedScene = preload("res://scenes/enemy.tscn")
 @export var player_scene: PackedScene = preload("res://scenes/player.tscn")
 @export var game_over_scene: PackedScene = preload("res://scenes/game_over.tscn")
+@export var win_scene: PackedScene = preload("res://scenes/win.tscn")
+
+const PUSHBACK_FORCE := 260.0
+
+var win_instance: CanvasLayer
+var end_msg_label: Label
+var end_msg_tween: Tween
+
 @export var camera_zoom: float = 3.0
 
 @export_range(0.0, 1.0) var grass_density: float = 0.1
@@ -51,6 +59,7 @@ func _ready() -> void:
 	load_map()
 	generate_grass()
 	build_grid()
+	setup_end_zone()
 	spawn_holes()
 	spawn_player()
 	create_hud()
@@ -215,11 +224,66 @@ func create_hud() -> void:
 	hint_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	hint_label.offset_right = -HEART_MARGIN
 	hint_label.offset_top = HEART_MARGIN * 2.0 + HEART_SIZE
+
+	end_msg_label = Label.new()
+	end_msg_label.add_theme_font_size_override("font_size", 28)
+	end_msg_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	end_msg_label.add_theme_constant_override("outline_size", 8)
+	end_msg_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	end_msg_label.modulate.a = 0.0
+	layer.add_child(end_msg_label)
+	end_msg_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	end_msg_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	end_msg_label.offset_top += 80.0
+	end_msg_label.offset_bottom += 80.0
+
 	create_keys(layer)
 	_update_hint()
 	_on_lives_changed(player.lives)
 
+func setup_end_zone() -> void:
+	var zone := map.find_child("EndZone", true, false) as Area2D
+	if zone == null:
+		push_warning("EndZone introuvable dans la map")
+		return
+	zone.body_entered.connect(_on_end_zone_body_entered.bind(zone))
 
+
+func _on_end_zone_body_entered(body: Node2D, zone: Area2D) -> void:
+	var c := body as CharacterBody2D
+	if c == null or c != player or player.is_dead:
+		return
+	if win_instance != null or game_over_instance != null:
+		return
+
+	var missing: int = MAX_KEYS - HoleScript.keys_collected
+	if missing <= 0:
+		_win()
+		return
+
+	var dir: Vector2 = -c.velocity.normalized()
+	if dir == Vector2.ZERO:
+		dir = (c.global_position - zone.global_position).normalized()
+	player.knockback = dir * PUSHBACK_FORCE
+
+	_show_end_message("Il te manque %d clé%s !" % [missing, "s" if missing > 1 else ""])
+
+
+func _show_end_message(text: String) -> void:
+	end_msg_label.text = text
+	if end_msg_tween != null:
+		end_msg_tween.kill()
+	end_msg_label.modulate.a = 1.0
+	end_msg_tween = create_tween()
+	end_msg_tween.tween_interval(1.8)
+	end_msg_tween.tween_property(end_msg_label, "modulate:a", 0.0, 0.5)
+
+
+func _win() -> void:
+	Engine.time_scale = 1.0
+	win_instance = win_scene.instantiate()
+	add_child(win_instance)
+	get_tree().paused = true
 
 func _on_lives_changed(new_lives: int) -> void:
 	for i in hearts.size():
@@ -378,8 +442,7 @@ func _on_player_died() -> void:
 	if game_over_instance != null:
 		return
 
-	HoleScript.keys_collected = 0
-	HoleScript.key_just_earned = false
+	HoleScript.reset_progress()
 	Engine.time_scale = 1.0
 
 	game_over_instance = game_over_scene.instantiate()

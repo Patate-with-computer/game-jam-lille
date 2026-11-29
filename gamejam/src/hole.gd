@@ -8,6 +8,7 @@ static var last_hole_id := -1
 static var saved_lives := -1
 static var keys_collected := 0
 static var key_just_earned := false
+static var keys_done: Array[int] = []
 
 var hole_id := -1
 
@@ -16,11 +17,6 @@ var prompt: Label
 var entering := false
 
 
-static var last_hole_id := -1
-static var saved_lives := -1
-static var keys_collected := 0
-static var key_just_earned := false
-static var keys_done: Array[int] = []
 
 
 static func earn_key() -> void:
@@ -83,6 +79,12 @@ func _build_prompt() -> void:
 	prompt.offset_top -= 60.0
 	prompt.offset_bottom -= 60.0
 
+static func reset_progress() -> void:
+	keys_collected = 0
+	key_just_earned = false
+	keys_done.clear()
+	last_hole_id = -1
+	saved_lives = -1
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("worm"):

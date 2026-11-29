@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://lic3bgdpjyl0" path="res://img/map_1/map_1.tmx" id="1_87ub3"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ub5hg"]
+size = Vector2(160, 100)
+
 [node name="map_1" unique_id=1372855270 instance=ExtResource("1_87ub3")]
 
 [node name="Tile Layer 1" parent="." index="0" unique_id=655229767]
@@ -27,3 +30,9 @@ position = Vector2(938, 323)
 
 [node name="Marker2D3" type="Marker2D" parent="HoleSpots" index="2" unique_id=1100700284]
 position = Vector2(171, 573)
+
+[node name="EndZone" type="Area2D" parent="." index="4" unique_id=1093358051]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndZone" index="0" unique_id=1662403097]
+position = Vector2(1201, 264)
+shape = SubResource("RectangleShape2D_ub5hg")

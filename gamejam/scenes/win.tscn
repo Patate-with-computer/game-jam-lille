@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://qr1tgq34pds7"]
+
+[ext_resource type="Script" uid="uid://dqr0j3d7dtirv" path="res://src/win.gd" id="1_r4oei"]
+
+[node name="win" type="CanvasLayer" unique_id=1109449725]
+script = ExtResource("1_r4oei")
+
+[node name="Title" type="Label" parent="." unique_id=703226860]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "VICTOIRE!"
+
+[node name="Question" type="Label" parent="." unique_id=1476761476]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Tu as trouvé les 3 clés. Rejouer ?"
+
+[node name="Buttons" type="HBoxContainer" parent="." unique_id=2066391432]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="YesButton" type="Button" parent="Buttons" unique_id=1867746223]
+layout_mode = 2
+text = "Rejouer"
+
+[node name="NoButton" type="Button" parent="Buttons" unique_id=1370873475]
+layout_mode = 2
+text = "Quitter"
