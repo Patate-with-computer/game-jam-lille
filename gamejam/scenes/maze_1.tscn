@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dw8kgyt67eqjj"]
+
+[ext_resource type="Texture2D" uid="uid://d3p43ego2ldue" path="res://assets/sprites/dirt_for_maze/dirt_tileset.png" id="1_5bbhf"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hjg56"]
+texture = ExtResource("1_5bbhf")
+
+[sub_resource type="TileSet" id="TileSet_pyhec"]
+tile_size = Vector2i(4, 4)
+sources/0 = SubResource("TileSetAtlasSource_hjg56")
+
+[node name="maze_1" type="Node2D" unique_id=1004797875]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1785249977]
+tile_set = SubResource("TileSet_pyhec")
+format = 2

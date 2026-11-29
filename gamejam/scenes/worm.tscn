@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dpo4ewoq4c2sa"]
 
+[ext_resource type="Script" uid="uid://byv6ho320l15s" path="res://src/worm.gd" id="1_fb06d"]
 [ext_resource type="Texture2D" uid="uid://dqmat6rmg8d8w" path="res://assets/sprites/worm/Worm.png" id="1_s6o1i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fb06d"]
@@ -348,6 +349,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_s6o1i"]
 
 [node name="worm" type="CharacterBody2D" unique_id=1971293159]
+script = ExtResource("1_fb06d")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1394508220]
 position = Vector2(4, -25)
