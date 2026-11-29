@@ -16,3 +16,14 @@ polygon = PackedVector2Array(-154, -122, -156, 21, -203, 23, -203, 801, -42, 803
 
 [node name="PlayerSpawn" type="Marker2D" parent="SpwanZones" index="1" unique_id=1614722654]
 position = Vector2(-143, 866)
+
+[node name="HoleSpots" type="Node2D" parent="." index="3" unique_id=1541812977]
+
+[node name="Marker2D" type="Marker2D" parent="HoleSpots" index="0" unique_id=1439117995]
+position = Vector2(412, -71)
+
+[node name="Marker2D2" type="Marker2D" parent="HoleSpots" index="1" unique_id=764822569]
+position = Vector2(938, 323)
+
+[node name="Marker2D3" type="Marker2D" parent="HoleSpots" index="2" unique_id=1100700284]
+position = Vector2(171, 573)
