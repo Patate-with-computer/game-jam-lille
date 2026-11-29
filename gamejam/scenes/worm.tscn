@@ -318,7 +318,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cpqwg")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -341,7 +341,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_frp2r")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"moving",
 "speed": 8.0
 }]
@@ -356,7 +356,7 @@ script = ExtResource("1_fb06d")
 position = Vector2(1, -5.0000005)
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_6sxr4")
-animation = &"moving"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1495720976]
 position = Vector2(0, -3)
