@@ -458,6 +458,7 @@ func switch_character() -> void:
 	old.hide()
 	old.queue_free()
 
+	AudioManager.play_transform()
 	_spawn_character(worm_scene if to_worm else player_scene, pos, lives_left)
 	_on_lives_changed(player.lives)
 	_update_hint()

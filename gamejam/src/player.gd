@@ -171,6 +171,7 @@ func _activate_attack_area() -> void:
 func _on_attack_hit(body: Node2D) -> void:
 	if body.has_method("take_hit"):
 		body.take_hit(facing_vector)
+	AudioManager.play_hurt()
 
 
 func _on_attack_area_entered(area: Area2D) -> void:
@@ -212,10 +213,12 @@ func take_damage(from_pos: Vector2) -> void:
 
 	if lives <= 0:
 		do_die()
+		AudioManager.play_death()
 		return
 
 	knockback = (global_position - from_pos).normalized() * KNOCKBACK_FORCE
 	do_is_hit()
+	AudioManager.play_hurt()
 	_start_invincibility()
 
 
