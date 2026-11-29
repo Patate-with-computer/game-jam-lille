@@ -24,7 +24,7 @@ const HoleScript := preload("res://src/hole.gd")
 @export var worm_scene: PackedScene = preload("res://scenes/worm.tscn")
 @export var play_as_worm: bool = false
 
-@export var hole_scene_paths: Array[String] = ["", "", ""]
+@export var hole_scene_paths: Array[String] = ["res://scenes/maze_puzzle_1.tscn", "res://scenes/maze_puzzle_1.tscn", "res://scenes/maze_puzzle_1.tscn"]
 # @export var hole_scene_paths: Array[String] = ["res://scenes/maze_1.tscn", "", ""]
 
 const TRANSFORM_KEY := KEY_T

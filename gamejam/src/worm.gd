@@ -134,11 +134,14 @@ func _start_invincibility() -> void:
 	invincible = false
 
 
-func start_puzzle_entry() -> void:
+func start_puzzle_entry(next_scene: PackedScene = null) -> void:
 	if is_dead:
 		return
+
 	can_move = false
 	is_exiting_dirt = false
+	waiting_for_transition = next_scene
+	velocity = Vector2.ZERO
 	_play_animation("going_in_dirt")
 
 
@@ -208,6 +211,11 @@ func _on_animation_finished() -> void:
 		if burrowing:
 			burrowed.emit()
 			return
+
+		if waiting_for_transition != null:
+			get_tree().change_scene_to_packed(waiting_for_transition)
+			return
+
 		can_move = true
 		entered_puzzle.emit()
 		_play_animation("idle")
